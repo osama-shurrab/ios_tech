@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Cairo', 'Segoe UI', system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input[type="date"],
+  input[type="text"],
+  input[type="number"],
+  select {
+    min-height: 46px;
+    line-height: normal;
+  }
+
+  /* Fix for iOS Safari date input height and alignment */
+  input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input[type="date"]::-webkit-date-and-time-value {
+    text-align: left;
+    min-height: 1.5em;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-shake {
+  animation: shake 0.3s ease-in-out;
+}
+
+/* =========================================================================
+   Official Service Report Print Styles
+   Isolates ONLY the official service report voucher on a single A4 portrait page
+   ========================================================================= */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 2mm;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    overflow: visible !important;
+  }
+
+  /* 1. Hide all application UI, dashboards, navigation, footers, and buttons */
+  #app-navbar,
+  nav,
+  main,
+  header,
+  footer,
+  button,
+  .no-print,
+  .print-hidden,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* 2. Position the report modal as the only visible element filling the page */
+  #official-report-modal {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    page-break-after: avoid !important;
+  }
+
+  #official-report-modal-wrapper {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    page-break-after: avoid !important;
+  }
+
+  #official-report-voucher-container {
+    padding: 0 !important;
+    margin: 0 auto !important;
+    background: transparent !important;
+    overflow: visible !important;
+    width: 100% !important;
+    max-width: 198mm !important;
+    height: auto !important;
+    max-height: 293mm !important;
+    min-height: 0 !important;
+    page-break-after: avoid !important;
+  }
+
+  #official-report-voucher {
+    width: 100% !important;
+    max-width: 198mm !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    background: #ffffff !important;
+    height: auto !important;
+    max-height: 293mm !important;
+    min-height: 0 !important;
+    page-break-after: avoid !important;
+  }
+
+  #official-report-voucher .report-print-serial {
+    font-size: 22px !important;
+  }
+
+  #official-report-voucher .report-print-field {
+    font-size: 18px !important;
+  }
+
+  #official-report-voucher .report-print-treatment {
+    font-size: 16px !important;
+  }
+
+  #official-report-voucher .report-print-remarks {
+    font-size: 17px !important;
+    line-height: 1.45 !important;
+  }
+
+  #official-report-voucher img {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+#app-navbar {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0;
+}

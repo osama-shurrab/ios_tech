@@ -1,0 +1,16 @@
+{
+  "appId": "app.safetyzone.technician",
+  "appName": "Safety Zone",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    },
+    "CapacitorCookies": {
+      "enabled": true
+    }
+  }
+}

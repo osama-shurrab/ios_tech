@@ -1,0 +1,60 @@
+name: Build iOS IPA (Unsigned Free)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-ios:
+    runs-on: macos-14
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install npm dependencies and build web bundle
+        run: |
+          npm install
+          npm run build
+          npx cap copy ios
+
+      - name: Resize iOS AppIcon to exact 1024x1024
+        run: |
+          sips -z 1024 1024 ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
+
+      - name: Install CocoaPods dependencies
+        working-directory: ios/App
+        run: |
+          pod install --repo-update
+
+      - name: Build unsigned iOS archive
+        working-directory: ios/App
+        run: |
+          xcodebuild \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath "$RUNNER_TEMP/SafetyZone.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            archive
+
+      - name: Package unsigned IPA for Sideloadly
+        run: |
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$RUNNER_TEMP/SafetyZone.xcarchive/Products/Applications/App.app" "$RUNNER_TEMP/ipa/Payload/"
+          cd "$RUNNER_TEMP/ipa"
+          zip -qry "$RUNNER_TEMP/SafetyZone-Technician-iOS.ipa" Payload
+
+      - name: Upload SafetyZone-Technician-iOS.ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: SafetyZone-Technician-iOS-IPA
+          path: ${{ runner.temp }}/SafetyZone-Technician-iOS.ipa

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Safety Zone</string>
+    <string name="title_activity_main">Safety Zone</string>
+    <string name="package_name">app.safetyzone.technician</string>
+    <string name="custom_url_scheme">app.safetyzone.technician</string>
+</resources>

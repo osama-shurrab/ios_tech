@@ -1,0 +1,42 @@
+workflows:
+  ios-unsigned-ipa:
+    name: Build Unsigned iOS IPA (Free)
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      node: 20
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Install dependencies and build web bundle
+        script: |
+          npm install
+          npm run build
+          npx cap copy ios
+      - name: Resize AppIcon to 1024x1024
+        script: |
+          sips -z 1024 1024 ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
+      - name: Install CocoaPods
+        script: |
+          cd ios/App && pod install
+      - name: Archive unsigned Release build
+        script: |
+          cd ios/App
+          xcodebuild \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath "$CM_BUILD_DIR/SafetyZone.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            archive
+      - name: Package IPA
+        script: |
+          mkdir -p "$CM_BUILD_DIR/ipa/Payload"
+          cp -R "$CM_BUILD_DIR/SafetyZone.xcarchive/Products/Applications/App.app" "$CM_BUILD_DIR/ipa/Payload/"
+          cd "$CM_BUILD_DIR/ipa"
+          zip -qry "$CM_BUILD_DIR/SafetyZone-Technician-iOS.ipa" Payload
+    artifacts:
+      - SafetyZone-Technician-iOS.ipa
